@@ -1,0 +1,27 @@
+%define {
+    object GatewayInfo {
+        event "UnknownGatewayDiscovered!";
+        event "USPGatewayDiscovered!";
+        event "CWMPGatewayDiscovered!";
+
+        %read-only string ManagementProtocol = "";
+        %read-only string EndpointID = "";
+        %read-only string MACAddress = "";
+        %read-only string ManufacturerOUI = "";
+        %read-only string ProductClass = "";
+        %read-only string SerialNumber = "";
+    }
+    object CWMPGatewayInfo {
+        %read-only string ManufacturerOUI = "";
+        %read-only string ProductClass = "";
+        %read-only string SerialNumber = "";
+    }
+}
+
+%populate {
+    synchronize 'GatewayInfo.' -> 'CWMPGatewayInfo.' {
+        %batch parameter ManufacturerOUI -> ManufacturerOUI;
+        %batch parameter ProductClass -> ProductClass;
+        %batch parameter SerialNumber -> SerialNumber;
+    }
+}
