@@ -1,0 +1,21 @@
+%populate {                                                                             
+    object 'ManagementServer' {               
+        object 'Subscription' {
+            instance add(0, 'tr181-gatewayinfo-ManufacturerOUI') {
+                    parameter 'Alias' = "tr181-gatewayinfo-ManufacturerOUI";
+                    parameter 'Path' = "Device.GatewayInfo.ManufacturerOUI";
+                    parameter 'Type' = "Active";
+            }
+            instance add(0, 'tr181-gatewayinfo-ProductClass') {
+                    parameter 'Alias' = "tr181-gatewayinfo-ProductClass";
+                    parameter 'Path' = "Device.GatewayInfo.ProductClass";
+                    parameter 'Type' = "Active";
+            }
+            instance add(0, 'tr181-gatewayinfo-SerialNumber') {
+                    parameter 'Alias' = "tr181-gatewayinfo-SerialNumber";
+                    parameter 'Path' = "Device.GatewayInfo.SerialNumber";
+                    parameter 'Type' = "Active";
+            }
+        }
+    }
+}

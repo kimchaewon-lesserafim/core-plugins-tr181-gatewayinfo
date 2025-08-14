@@ -1,0 +1,5 @@
+%config {
+    %global proxy-object = {
+        "'Device.GatewayInfo.'" = "CWMPGatewayInfo."
+    };
+}
