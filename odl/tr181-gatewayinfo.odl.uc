@@ -9,33 +9,21 @@
 %}    
 
 #include "mod_sahtrace.odl";
+#include "global_variables.odl";
 
 %config {
     // Application name
     name = "tr181-gatewayinfo";
 
     sahtrace = {
-        type = "syslog"
+        type = "syslog",
+        level = "${default_log_level}"
     };
 
     trace-zones = {
-        gatewayinfo = 500
+        gatewayinfo = "${default_trace_zone_level}"
     };
     
-    backend-dir = [ "/usr/bin/mods/amxb",  "/usr/bin/mods/usp" ];
-    usp = {
-        translate = {
-            "'GatewayInfo.'" = "Device.GatewayInfo."
-        },
-        registrations = [
-            "Device.GatewayInfo."
-        ]
-    };
-
-    proxy-object = {
-        "'Device.GatewayInfo.'" = "CWMPGatewayInfo."
-    };
-
     definition_file = "${name}_definition.odl";
 
     NetModelIntfName = "{% (wan_interfaces == 0) ? print("ip-lan") : print("ip-wan") %}";

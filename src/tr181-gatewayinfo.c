@@ -153,9 +153,19 @@ void DHCPGatewayInformation_copy(const struct DHCPGatewayInformation* src, struc
 }
 
 bool DHCPGatewayInformation_is_emtpy(const struct DHCPGatewayInformation* gateway_information) {
-    return amxc_string_is_empty(&gateway_information->DeviceManufacturerOUI) && amxc_string_is_empty(&gateway_information->DeviceProductClass) && amxc_string_is_empty(&gateway_information->DeviceSerialNumber);
+    return amxc_string_is_empty(&gateway_information->DeviceManufacturerOUI) &&
+        amxc_string_is_empty(&gateway_information->DeviceProductClass) &&
+        amxc_string_is_empty(&gateway_information->DeviceSerialNumber);
 }
 
+/**
+ * Checks whether two amxc_string_t instances are equal
+ * 
+ * @param[in] lhs first instance
+ * @param[in] rhs second instance
+ * 
+ * @return whether tow strings are equal
+ */
 static bool amxc_strings_equal(const amxc_string_t* lhs, const amxc_string_t* rhs) {
     return !strcmp(amxc_string_get(lhs, 0), amxc_string_get(rhs, 0));
 }

@@ -73,31 +73,106 @@
 #define DEFAULT_STRING_BUFFER_SIZE 256
 #define BUS_OPERATION_TIMEOUT 5
 
+/**
+ * DHCP-obtained information about the gateway
+ */
 struct DHCPGatewayInformation {
+    /**
+     * ManufacturerOUI of the gateway
+     */
     amxc_string_t DeviceManufacturerOUI;
+
+    /**
+     * SerialNumber of the gateway
+     */
     amxc_string_t DeviceSerialNumber;
+
+    /**
+     * ProductClass of the gateway
+     */
     amxc_string_t DeviceProductClass;
 };
 
+/**
+ * Initialize the DHCPGatewayInformation struct
+ * 
+ * @param[in] gateway_information instance of DHCPGatewayInformation to init
+ */
 void DHCPGatewayInformation_init(struct DHCPGatewayInformation* gateway_information);
 
+/**
+ * Reset every parameter of the DHCPGatewayInformation struct.
+ * Since it contains only amxc_string_t variables, every one of them
+ * would be reset to an empty one.
+ * 
+ * @param[in] gateway_information instance of DHCPGatewayInformation to reset
+ */
 void DHCPGatewayInformation_reset(struct DHCPGatewayInformation* gateway_information);
 
+/**
+ * Copy one instance of DHCPGatewayInformation to another
+ * 
+ * @param[in] src source, copy-from
+ * @param[out] dst destination, copy-to
+ */
 void DHCPGatewayInformation_copy(const struct DHCPGatewayInformation* src, struct DHCPGatewayInformation* dst);
 
+/**
+ * Check, whether two instances of DHCPGatewayInformation
+ * are equal
+ * 
+ * @param[in] lhs first instance
+ * @param[out] rhs seconds instance
+ * 
+ * @return whether two instances are equal
+ */
 bool DHCPGatewayInformation_equal(const struct DHCPGatewayInformation* lhs, const struct DHCPGatewayInformation* rhs);
 
+/**
+ * Checks, whether DHCPGatewayInformation is empty
+ * 
+ * @param[in] gateway_information DHCPGatewayInformation instance to check
+ * 
+ * @return whether the instance is empty
+ */
 bool DHCPGatewayInformation_is_emtpy(const struct DHCPGatewayInformation* gateway_information);
 
+/**
+ * Information about running application
+ */
 struct App {
+    /**
+     * Discovered via DHCPv4 information about the gateway
+     */
     struct DHCPGatewayInformation dhcpv4_gateway;
+
+    /**
+     * Discovered via DHCPv6 information about the gateway
+     */
     struct DHCPGatewayInformation dhcpv6_gateway;
 };
 
+/**
+ * DHCP types
+ */
 enum DHCPType { DHCPv4, DHCPv6 };
 
+/**
+ * Initialize the App structure
+ * 
+ * @param[in] app instance to initialize
+ */
 void app_init(struct App* app);
 
+/**
+ * The entrypoint for the amxrt runtime: start
+ * gatewayinfo application, subscribe to changes in DHCP
+ * options and update the model, if needed
+ * 
+ * @param reason the reason for call (either start or stop)
+ * 
+ * @return 0 if no error happens
+ */
 int _gatewayinfo_main(int reason, UNUSED amxd_dm_t* dm, UNUSED amxo_parser_t* parser);
 
 extern struct App app;

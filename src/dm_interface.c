@@ -144,8 +144,16 @@ exit:
     return rc;
 }
 
-
-
+/**
+ * Send CWMPGatewayDiscovered! notification with the appropriate parameters:
+ *   - ManufacturerOUI
+ *   - ProductClass
+ *   - SerialNumber
+ * 
+ * @param[in] gatewayinfo the DHCP-discovered information about the gateway
+ * 
+ * @return 0 if notification sending was successful
+ */
 static int cwmp_gateway_discovered_notify(const struct DHCPGatewayInformation* gatewayinfo) {
     int rc = -1;
 
@@ -171,12 +179,15 @@ exit:
     return rc;
 }
 
-static bool gatewayinfo_is_empty(const struct DHCPGatewayInformation* gatewayinfo) {
-    return amxc_string_is_empty(&gatewayinfo->DeviceManufacturerOUI) && amxc_string_is_empty(&gatewayinfo->DeviceProductClass) && amxc_string_is_empty(&gatewayinfo->DeviceSerialNumber);
-}
-
+/**
+ * Get the 'ManagementProtocol' parameter value from the gatewayinfo
+ * 
+ * @param[in] gatewayinfo the DHCP-discovered gatewayinfo 
+ * 
+ * @return the value of the ManagementProtocol parameter
+ */
 static const char* get_management_protocol(const struct DHCPGatewayInformation* gatewayinfo) {
-    if(gatewayinfo_is_empty(gatewayinfo)) {
+    if(DHCPGatewayInformation_is_emtpy(gatewayinfo)) {
         return "";
     }
     return "CWMP";
@@ -196,7 +207,7 @@ int dm_update_gatewayinfo(const struct DHCPGatewayInformation* gatewayinfo) {
     when_failed_trace(amxd_trans_set_cstring_t(&trans, "ManagementProtocol", get_management_protocol(gatewayinfo)), exit, WARNING, "Cannot set 'ManagementProtocol' parameter");
 
     when_failed_trace(rc = amxd_trans_apply(&trans, amxrt_get_dm()), exit, WARNING, "Cannot apply transaction, got %d", rc);
-    rc = (gatewayinfo_is_empty(gatewayinfo)) ? 0 : cwmp_gateway_discovered_notify(gatewayinfo);
+    rc = (DHCPGatewayInformation_is_emtpy(gatewayinfo)) ? 0 : cwmp_gateway_discovered_notify(gatewayinfo);
 
 exit:
     return rc;

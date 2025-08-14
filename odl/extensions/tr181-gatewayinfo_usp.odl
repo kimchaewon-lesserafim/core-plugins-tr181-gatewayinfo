@@ -1,0 +1,12 @@
+%config {
+    %global backend-dir = [ "/usr/bin/mods/amxb",  "/usr/bin/mods/usp" ];
+
+    %global usp = {
+        translate = {
+            "'GatewayInfo.'" = "Device.GatewayInfo."
+        },
+        registrations = [
+            "Device.GatewayInfo."
+        ]
+    };
+}

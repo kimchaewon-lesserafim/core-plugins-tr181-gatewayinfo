@@ -122,11 +122,20 @@ exit:
 }
 
 enum {
-    DHCPv4_MANUFACTURER_OUI_SUBOPT = 4,
-    DHCPv4_SERIAL_NUMBER_SUBOPT = 5,
-    DHCPv4_PRODUCT_CLASS_SUBOPT = 6
+    DHCPv4_SUBOPT_MANUFACTURER_OUI = 4,
+    DHCPv4_SUBOPT_SERIAL_NUMBER_SUBOPT = 5,
+    DHCPv4_SUBOPT_PRODUCT_CLASS_SUBOPT = 6
 };
 
+/**
+ * Parse DHCPv4 option-125 into DHCPGatewayInformation
+ * 
+ * @param[in] option the DHCPv4 option-125, obtained from the NetModel
+ * @param[out] dhcp_gateway_information the resulting DHCPGatewayInformation
+ * to fill
+ * 
+ * @return 0 if parsing was successful
+ */
 static int parse_netmodel_dhcp_option_125(const amxc_var_t* option, struct DHCPGatewayInformation* dhcp_gateway_information) {
 
     int rc = -1;
@@ -140,13 +149,13 @@ static int parse_netmodel_dhcp_option_125(const amxc_var_t* option, struct DHCPG
         const char* data = GET_CHAR(var, "Data");
         SAH_TRACEZ_INFO(ME, "Suboption %us: %s", code, data);
         switch(code) {
-        case DHCPv4_MANUFACTURER_OUI_SUBOPT:
+        case DHCPv4_SUBOPT_MANUFACTURER_OUI:
             amxc_string_set(&dhcp_gateway_information->DeviceManufacturerOUI, GET_CHAR(var, "Data"));
             break;
-        case DHCPv4_SERIAL_NUMBER_SUBOPT:
+        case DHCPv4_SUBOPT_SERIAL_NUMBER_SUBOPT:
             amxc_string_set(&dhcp_gateway_information->DeviceSerialNumber, GET_CHAR(var, "Data"));
             break;
-        case DHCPv4_PRODUCT_CLASS_SUBOPT:
+        case DHCPv4_SUBOPT_PRODUCT_CLASS_SUBOPT:
             amxc_string_set(&dhcp_gateway_information->DeviceProductClass, GET_CHAR(var, "Data"));
             break;
         }
@@ -158,11 +167,20 @@ exit:
 }
 
 enum {
-    DHCPv6_MANUFACTURER_OUI_SUBOPT = 14,
-    DHCPv6_SERIAL_NUMBER_SUBOPT = 15,
-    DHCPv6_PRODUCT_CLASS_SUBOPT = 16
+    DHCPv6_SUBOPT_MANUFACTURER_OUI = 14,
+    DHCPv6_SUBOPT_SERIAL_NUMBER = 15,
+    DHCPv6_SUBOPT_PRODUCT_CLASS = 16
 };
 
+/**
+ * Parse DHCPv6 option-17 into DHCPGatewayInformation
+ * 
+ * @param[in] option the DHCPv6 option-17, obtained from the NetModel
+ * @param[out] dhcp_gateway_information the resulting DHCPGatewayInformation
+ * to fill
+ * 
+ * @return 0 if parsing was successful
+ */
 static int parse_netmodel_dhcp_option_17(const amxc_var_t* option, struct DHCPGatewayInformation* dhcp_gateway_information) {
     int rc = -1;
 
@@ -175,13 +193,13 @@ static int parse_netmodel_dhcp_option_17(const amxc_var_t* option, struct DHCPGa
         const char* data = GET_CHAR(var, "Data");
         SAH_TRACEZ_INFO(ME, "Suboption %us: %s", code, data);
         switch(code) {
-        case DHCPv6_MANUFACTURER_OUI_SUBOPT:
+        case DHCPv6_SUBOPT_MANUFACTURER_OUI:
             amxc_string_set(&dhcp_gateway_information->DeviceManufacturerOUI, GET_CHAR(var, "Data"));
             break;
-        case DHCPv6_SERIAL_NUMBER_SUBOPT:
+        case DHCPv6_SUBOPT_SERIAL_NUMBER:
             amxc_string_set(&dhcp_gateway_information->DeviceSerialNumber, GET_CHAR(var, "Data"));
             break;
-        case DHCPv6_PRODUCT_CLASS_SUBOPT:
+        case DHCPv6_SUBOPT_PRODUCT_CLASS:
             amxc_string_set(&dhcp_gateway_information->DeviceProductClass, GET_CHAR(var, "Data"));
             break;
         }
@@ -192,6 +210,15 @@ exit:
     return rc;
 }
 
+/**
+ * Middleware function to call @ref dm_update_gatewayinfo if the value of 
+ * gatewayinfo really changed from the last call of the
+ * @ref gateway_info_update_if_changed
+ * 
+ * @param[in] gatewayinfo the DHCP-discovered information about the gateway
+ * 
+ * @return 0, if no error happened
+ */
 static int gateway_info_update_if_changed(struct DHCPGatewayInformation* gatewayinfo) {
     static struct DHCPGatewayInformation* last_used_gateayinfo = NULL;
 
@@ -215,6 +242,9 @@ exit:
     return rc;
 }
 
+/**
+ * 
+ */
 static int gateway_info_changed(struct DHCPGatewayInformation* current_gatewayinfo, struct DHCPGatewayInformation* other_gatewayinfo) {
     if(amxc_string_is_empty(&current_gatewayinfo->DeviceManufacturerOUI) && amxc_string_is_empty(&current_gatewayinfo->DeviceProductClass) && amxc_string_is_empty(&current_gatewayinfo->DeviceSerialNumber)) {
         return gateway_info_update_if_changed(other_gatewayinfo);

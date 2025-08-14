@@ -63,12 +63,30 @@
 #ifndef EVENT_HANDLER_H
 #define EVENT_HANDLER_H
 #include <amxc/amxc.h>
+#include <amxc/amxc_macros.h>
 
+/**
+ * Setup DHCP client subscriptions:
+ *   - DHCPv4 option-125 is subscribed to receive changes to @ref option_125_changed
+ *   - DHCPv6 option-17 is subscribed to receive changes to @ref option_17_changed
+ * 
+ * @return 0 if setting up subscriptions was successful
+ */
 int setup_subscriptions(void);
 
-void option_125_changed(const char* sig_name, const amxc_var_t* data,
-                        void* priv);
+/**
+ * option_125_changed reacts to changes in DHCPv4 option-125 and
+ * updates GatewayInfo. model, if needed
+ * 
+ * @param[in] data parsed DHCPv4 option-125
+ */
+void option_125_changed(UNUSED const char* sig_name, const amxc_var_t* data, UNUSED void* priv);
 
-void option_17_changed(const char* sig_name, const amxc_var_t* data,
-                       void* priv);
+/**
+ * option_17_changed reacts to changes in DHCPv6 option-17 and
+ * updates GatewayInfo. model, if needed
+ * 
+ * @param[in] data parsed DHCPv6 option-17
+ */
+void option_17_changed(UNUSED const char* sig_name, const amxc_var_t* data, UNUSED void* priv);
 #endif

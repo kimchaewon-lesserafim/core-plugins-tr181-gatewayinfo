@@ -64,10 +64,24 @@
 #define DM_INTERFACE
 #include "tr181-gatewayinfo.h"
 
+/**
+ * Register CWMP datamodel (Device.GatewayInfo.) to be
+ * proxy of the CWMPGatewayInfo. on bus.
+ */
 int register_cwmp_dm(void);
 
+/**
+ * Deregister CWMP (Device.GatewayInfo.) model
+ */
 int deregister_cwmp_dm(void);
 
+/**
+ * Update GatewayInfo. model and emit event (CWMPGatewayDiscovered!)
+ * 
+ * @param[in] gatewayinfo information about the gateway
+ * 
+ * @return 0 if no error happens during DM update or event emission
+ */
 int dm_update_gatewayinfo(const struct DHCPGatewayInformation* gatewayinfo);
 
 #endif
