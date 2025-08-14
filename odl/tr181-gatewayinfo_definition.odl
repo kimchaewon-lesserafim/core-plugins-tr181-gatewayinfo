@@ -1,19 +1,94 @@
 %define {
+    /**
+     * GatewayInfo objects implements TR-181-USP Device.GatewayInfo object.
+     * @version v1.0
+     */
     object GatewayInfo {
+
+        /**
+         * UnknownGatewayDiscovered! event indicates that the unknown gateway was discovered.
+         * Parameters:
+         *   - MACAddress: MAC address of the discovered device
+         * @version v1.0
+         */
         event "UnknownGatewayDiscovered!";
+
+        /**
+         * USPGatewayDiscovered! event indicates that the USP-enabled gateway was discovered.
+         * Parameters:
+         *   - EndpointID: EndpointID of the discovered device
+         * @version v1.0
+         */
         event "USPGatewayDiscovered!";
+
+        /**
+         * CWMPGatewayDiscovered! event indicates that the CWMP-enabled gateway was discovered.
+         * Parameters:
+         *   - ManufacturerOUI: ManufacturerOUI of the discovered device
+         *   - ProductClass: ProductClass of the discovered device
+         *   - SerialNumber: SerialNumber of the discovered device
+         * @version v1.0
+         */
         event "CWMPGatewayDiscovered!";
 
+        /**
+         * ManagementProtocol indicates the management protocol of the discovered device
+         * Possible values:
+         *   - USP
+         *   - CWMP
+         *   - Unknown
+         *   - <Empty> 
+         * @version v1.0
+         */
         %read-only string ManagementProtocol = "";
+
+        /**
+         * The unique USP identifier for this USP Agent.
+         * @version v1.0
+         */
         %read-only string EndpointID = "";
+
+        /**
+         * MAC address of the discovered device.
+         * @version v1.0
+         */
         %read-only string MACAddress = "";
+
+        /**
+         * Organizationally unique identifier of the associated gateway.
+         * @version v1.0
+         */
         %read-only string ManufacturerOUI = "";
+
+        /**
+         * Identifier of the product class of the associated gateway.
+         * @version v1.0
+         */
         %read-only string ProductClass = "";
+
+        /**
+         * Serial number of the associated gateway.
+         * @version v1.0
+         */
         %read-only string SerialNumber = "";
     }
     object CWMPGatewayInfo {
+        /**
+         * Organizationally unique identifier of the associated gateway.
+         * @version v1.0
+         */
         %read-only string ManufacturerOUI = "";
+
+        /**
+         * Identifier of the product class of the associated gateway.
+         * @version v1.0
+         */
         %read-only string ProductClass = "";
+
+        /**
+         * Serial number of the associated gateway.
+         * @version v1.0
+         */
         %read-only string SerialNumber = "";
     }
 }

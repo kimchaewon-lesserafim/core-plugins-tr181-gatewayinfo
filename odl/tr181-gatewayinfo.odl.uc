@@ -22,7 +22,7 @@
         gatewayinfo = 500
     };
     
-    backend-dir = [ "/usr/bin/mods/usp", "/usr/bin/mods/amxb" ];
+    backend-dir = [ "/usr/bin/mods/amxb",  "/usr/bin/mods/usp" ];
     usp = {
         translate = {
             "'GatewayInfo.'" = "Device.GatewayInfo."
@@ -30,10 +30,6 @@
         registrations = [
             "Device.GatewayInfo."
         ]
-    };
-
-    ubus = {
-        register-on-start-event = true
     };
 
     proxy-object = {
